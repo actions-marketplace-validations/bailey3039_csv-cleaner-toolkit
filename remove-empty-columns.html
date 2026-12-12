@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Empty Columns from CSV Online — Free, Local, No Sign-Up</title>
+<meta name="description" content="Free browser tool to delete empty columns from a CSV file: columns that are blank or spaces-only in every row are removed and reported by name. Runs locally, no upload, no sign-up.">
+<link rel="canonical" href="https://bailey3039.github.io/csv-cleaner-toolkit/remove-empty-columns.html">
+<meta property="og:title" content="Remove Empty Columns from CSV Online — Free, Local, No Sign-Up">
+<meta property="og:description" content="Delete blank and spaces-only columns from CSV locally in your browser. No upload, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bailey3039.github.io/csv-cleaner-toolkit/remove-empty-columns.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Remove Empty Columns from CSV","url":"https://bailey3039.github.io/csv-cleaner-toolkit/remove-empty-columns.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Delete columns that are empty or spaces-only in every row from a CSV file, locally in the browser with no upload."}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1a1a2e;background:#f7f8fa;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:48px 20px}
+h1{font-size:2rem;margin:0 0 8px}.tag{color:#444;font-size:1.1rem}
+section{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+textarea{width:100%;box-sizing:border-box;min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem;padding:10px;border:1px solid #ccc;border-radius:8px}
+button{background:#1a1a2e;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;margin:8px 8px 8px 0}
+button.secondary{background:#e8eaf0;color:#1a1a2e}
+#report{font-weight:600}
+footer{max-width:820px;margin:0 auto;padding:24px 20px 48px;color:#555;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Remove Empty Columns from CSV</h1>
+<p class="tag">Delete columns that are blank — or contain only spaces — in every row. Free, no sign-up, and everything runs locally in your browser: your data is never uploaded.</p>
+
+<section>
+<h2>Your CSV</h2>
+<p>Paste CSV text below, or load a .csv file. The first row is treated as the header. A column is removed only when every data cell in it is empty or spaces-only; columns with any real value are always kept.</p>
+<textarea id="input" placeholder="id,name,notes,empty_col&#10;1,Alice,hi,&#10;2,Bob,hello,"></textarea>
+<div>
+<input type="file" id="file" accept=".csv,text/csv,text/plain">
+<button id="run">Remove empty columns</button>
+</div>
+<p id="report" aria-live="polite"></p>
+<textarea id="output" readonly placeholder="Cleaned CSV will appear here"></textarea>
+<div>
+<button class="secondary" id="copy">Copy result</button>
+<button class="secondary" id="download">Download cleaned.csv</button>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ul>
+<li>Quoted fields, embedded commas, doubled quotes, CRLF/LF line endings and a UTF-8 BOM are handled correctly.</li>
+<li>The report names each removed column (header name and column number) and how many columns were kept.</li>
+<li>If no column is empty, your CSV is returned unchanged and the report says so.</li>
+<li>Processing is 100% local: nothing you paste or load leaves this page.</li>
+</ul>
+</section>
+
+<section>
+<h2>Need to clean a whole messy file?</h2>
+<p>This page does one job. For duplicates, stray spaces, broken delimiters and more, try the <a href="https://worriedly-milo-989.rehost.page/">free CSV Cleaner (up to 50 rows)</a>, or the full <a href="https://payhip.com/b/QKy7D">CSV Cleaner Toolkit — $19 one-time on Payhip</a> (also on <a href="https://bailey3039.gumroad.com/l/hipnp">Gumroad</a>) for unlimited rows and batch cleaning. More free tools: <a href="tools.html">Free CSV &amp; Invoice Tools</a>.</p>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<h3>What counts as an empty column?</h3>
+<p>A column where every data cell is either completely empty or contains only spaces/tabs. One real value anywhere in the column keeps it.</p>
+<h3>Is my data uploaded anywhere?</h3>
+<p>No. The cleaning runs entirely in your browser with JavaScript; no server ever sees your file.</p>
+<h3>Does it change my remaining data?</h3>
+<p>No. Kept columns are output exactly as parsed, with standard CSV quoting where needed.</p>
+</section>
+</main>
+<footer>
+<p>Disclosure: this free tool is provided by the makers of CSV Cleaner Toolkit. The $19 Payhip/Gumroad links above are our own product; buying it supports keeping these free tools online. The price is a one-time payment, not a subscription.</p>
+<p>Free CSV Cleaner (up to 50 rows): <a href="https://worriedly-milo-989.rehost.page/">worriedly-milo-989.rehost.page</a> · CSV Cleaner Toolkit $19: <a href="https://payhip.com/b/QKy7D">payhip.com/b/QKy7D</a></p>
+</footer>
+<script>
+// CORE-START
+function parseCSV(text){
+  if(text.charCodeAt(0)===0xFEFF) text=text.slice(1);
+  var rows=[],row=[],field='',inQ=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){
+        if(text[i+1]==='"'){field+='"';i++;}
+        else inQ=false;
+      } else field+=c;
+    } else if(c==='"'&&field===''){inQ=true;}
+    else if(c===','){row.push(field);field='';}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n') i++;
+      row.push(field);field='';rows.push(row);row=[];
+    } else field+=c;
+  }
+  if(inQ) throw new Error('Unclosed quoted field in CSV input.');
+  if(field!==''||row.length){row.push(field);rows.push(row);}
+  return rows.filter(function(r){return !(r.length===1&&r[0]==='');});
+}
+function serializeCSV(rows){
+  return rows.map(function(r){
+    return r.map(function(f){
+      return /[",\n\r]/.test(f)?'"'+f.replace(/"/g,'""')+'"':f;
+    }).join(',');
+  }).join('\n');
+}
+function removeEmptyColumns(text){
+  var rows=parseCSV(text);
+  if(!rows.length) throw new Error('Please paste or load some CSV data first.');
+  var width=0,i,j;
+  for(i=0;i<rows.length;i++) width=Math.max(width,rows[i].length);
+  for(i=0;i<rows.length;i++) while(rows[i].length<width) rows[i].push('');
+  var keep=[],removed=[];
+  for(j=0;j<width;j++){
+    var empty=true;
+    for(i=1;i<rows.length;i++){
+      if(rows[i][j].trim()!==''){empty=false;break;}
+    }
+    if(empty&&rows.length>1) removed.push({index:j+1,name:rows[0][j]});
+    else keep.push(j);
+  }
+  var out=rows.map(function(r){return keep.map(function(j){return r[j];});});
+  return {csv:serializeCSV(out),removed:removed,kept:keep.length,total:width};
+}
+// CORE-END
+document.getElementById('file').addEventListener('change',function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){document.getElementById('input').value=r.result;};
+  r.readAsText(f);
+});
+document.getElementById('run').addEventListener('click',function(){
+  var report=document.getElementById('report'),out=document.getElementById('output');
+  try{
+    var res=removeEmptyColumns(document.getElementById('input').value);
+    out.value=res.csv;
+    if(res.removed.length){
+      report.textContent='Removed '+res.removed.length+' empty column(s): '+
+        res.removed.map(function(c){return '"'+(c.name||'(unnamed)')+'" (column '+c.index+')';}).join(', ')+
+        '. Kept '+res.kept+' of '+res.total+' columns.';
+    } else {
+      report.textContent='No empty columns found — your CSV is unchanged ('+res.total+' columns).';
+    }
+  }catch(err){report.textContent=err.message;out.value='';}
+});
+document.getElementById('copy').addEventListener('click',function(){
+  var out=document.getElementById('output');
+  if(out.value&&navigator.clipboard) navigator.clipboard.writeText(out.value);
+});
+document.getElementById('download').addEventListener('click',function(){
+  var out=document.getElementById('output'); if(!out.value) return;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out.value],{type:'text/csv'}));
+  a.download='cleaned.csv'; a.click(); URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
