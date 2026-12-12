@@ -1,5 +1,5 @@
- name , email , , city
- Alice , alice@example.com , , NYC
-Bob,bob@example.com,,LA
-
- Alice , alice@example.com , , NYC
+name, email , city
+ Alice , ALICE@Example.com , Berlin
+Bob,bob@example.com,Paris
+ Alice , ALICE@Example.com , Berlin
+Carol,carol@example.com , Rome

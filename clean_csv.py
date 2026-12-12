@@ -10,7 +10,7 @@ def main():
     p.add_argument("--drop-empty-columns", default="true")
     a = p.parse_args()
     with open(a.input, newline="", encoding="utf-8-sig") as f:
-        rows = [[c.strip() for c in r] for r in csv.reader(f)]
+        rows = [[c.strip().lower() if "@" in c else c.strip() for c in r] for r in csv.reader(f)]
     rows = [r for r in rows if any(c for c in r)]
     if not rows:
         print("rows_in=0 rows_out=0"); open(a.output,"w").close(); return
