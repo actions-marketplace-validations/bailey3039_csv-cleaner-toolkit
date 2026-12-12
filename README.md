@@ -86,3 +86,15 @@ columns (Python standard library only). This free lite image covers those
 basic steps; it does not include every feature of the full toolkit.
 
 - **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_campaign=ghcr_csv
+
+## Docker Hub image (free lite)
+
+```bash
+docker pull bailey3039/csv-cleaner-lite:latest
+docker run --rm -v "$PWD:/work" bailey3039/csv-cleaner-lite:latest /work/messy.csv -o /work/cleaned.csv
+```
+
+Also on Docker Hub: https://hub.docker.com/r/bailey3039/csv-cleaner-lite
+
+- **Free browser version (up to 50 rows):** https://worriedly-milo-989.rehost.page/?utm_campaign=dockerhub_csv
+- **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_campaign=dockerhub_csv
