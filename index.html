@@ -37,6 +37,23 @@ footer{max-width:760px;margin:0 auto;padding:24px 20px 48px;color:#555;font-size
 </section>
 
 <section>
+<h2>See it clean a messy file</h2>
+<p><strong>Before</strong> — duplicate row, an empty row, stray spaces and a shouting email:</p>
+<pre style="overflow-x:auto;background:#f7f8fa;padding:12px;border-radius:8px">name,email,city
+ Alice , ALICE@Example.com , Berlin
+Bob,bob@example.com,Paris
+ Alice , ALICE@Example.com , Berlin
+
+Carol ,carol@example.com, Rome </pre>
+<p><strong>After</strong> — duplicates and the empty row removed, spaces trimmed, email normalized:</p>
+<pre style="overflow-x:auto;background:#f7f8fa;padding:12px;border-radius:8px">name,email,city
+Alice,alice@example.com,Berlin
+Bob,bob@example.com,Paris
+Carol,carol@example.com,Rome</pre>
+<p>The validation report lists every row removed and cell changed, so you can check the result before you use it. Try the same cleanup on your own file with the free version (up to 50 rows) above.</p>
+</section>
+
+<section>
 <h2>Pricing</h2>
 <p><strong>Free version:</strong> clean up to 50 rows in your browser — <a href="https://worriedly-milo-989.rehost.page/?utm_source=github_pages&utm_medium=homepage&utm_campaign=csv_cleaner_home&utm_content=free_version">try it now</a>.</p>
 <p><strong>Full toolkit: $19 one-time</strong> on Payhip — unlimited rows, local tool plus documentation — <a href="https://payhip.com/b/QKy7D?utm_source=github_pages&utm_medium=homepage&utm_campaign=csv_cleaner_home&utm_content=payhip">buy on Payhip</a>.</p>
