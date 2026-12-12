@@ -47,3 +47,22 @@ Carol,carol@example.com,Rome
 **Do I need to install anything for the free version?** No, it runs in your browser for files up to 50 rows.
 
 **Is it a subscription?** No, it is a one-time payment.
+
+## GitHub Action
+
+Clean CSV files in CI with this repository as a composite Action:
+
+```yaml
+- uses: bailey3039/csv-cleaner-toolkit@v1.1.0
+  with:
+    input: data/messy.csv
+    output: data/cleaned.csv
+    dedupe: 'true'
+```
+
+It trims whitespace, removes duplicate and empty rows, and normalizes email
+addresses (Python 3 standard library only). This Action covers those basic
+steps; it does not include every feature of the full toolkit.
+
+- **Free browser version (up to 50 rows):** https://worriedly-milo-989.rehost.page/?utm_source=github&utm_medium=action&utm_campaign=gh_action_csv
+- **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_source=github&utm_medium=action&utm_campaign=gh_action_csv
