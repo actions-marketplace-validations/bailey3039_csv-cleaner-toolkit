@@ -1,0 +1,27 @@
+name: Sync Docker Hub overview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - DOCKERHUB.md
+      - .github/workflows/dockerhub-overview.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-overview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sync Docker Hub overview from DOCKERHUB.md
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: bailey3039
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: bailey3039/csv-cleaner-lite
+          short-description: "Clean messy CSV files locally in seconds — free lite edition up to 50 rows, no uploads, no account."
+          readme-filepath: ./DOCKERHUB.md
