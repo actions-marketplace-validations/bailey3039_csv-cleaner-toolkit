@@ -7,6 +7,7 @@ Clean messy CSV files in seconds — locally, privately, no uploads, no account.
 ## Where to get it
 
 - **itch.io page:** https://bailey3039.itch.io/csv-cleaner-toolkit
+- **Interactive demo (free, up to 50 rows):** https://csv-cleaner-toolkit-demo.streamlit.app/ — runs on Streamlit Community Cloud servers, so use sample data there; the full toolkit runs 100% locally.
 - **Full toolkit — $19 one-time (Payhip):** https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=github_csv
 - **Also on Gumroad:** https://bailey3039.gumroad.com/l/hipnp
 
