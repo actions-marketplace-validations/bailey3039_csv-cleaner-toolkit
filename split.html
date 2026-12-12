@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split CSV by Number of Rows Online — Free, Local, No Sign-Up</title>
+<meta name="description" content="Split a large CSV into smaller files with a set number of data rows each, header repeated in every part. Free, no sign-up, processed locally in your browser; data is never uploaded.">
+<link rel="canonical" href="https://bailey3039.github.io/csv-cleaner-toolkit/split.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV Split by Rows Tool","url":"https://bailey3039.github.io/csv-cleaner-toolkit/split.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1a1a2e;background:#f7f8fa;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:48px 20px}h1{font-size:2rem;margin:0 0 8px}.tag{color:#444;font-size:1.1rem}
+section{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+textarea{width:100%;min-height:140px;box-sizing:border-box;font-family:ui-monospace,monospace;padding:10px;border:1px solid #bbb;border-radius:8px}
+input[type=number]{width:110px;padding:8px;border:1px solid #bbb;border-radius:8px;font-size:1rem}
+button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:1rem;cursor:pointer;margin:6px 8px 6px 0}
+button.small{padding:6px 14px;font-size:.95rem}
+#error{color:#b91c1c;white-space:pre-wrap}pre{background:#f1f5f9;padding:12px;border-radius:8px;overflow:auto;max-height:200px}
+.part{border:1px solid #e2e8f0;border-radius:8px;padding:12px 16px;margin:12px 0}
+footer{max-width:820px;margin:0 auto;padding:24px 20px 48px;color:#555;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Split CSV by Number of Rows</h1>
+<p class="tag">Paste or load a CSV and split it into smaller parts with a set number of data rows each — the header row is repeated in every part. Free, no sign-up, processed locally in your browser. Your data is never uploaded.</p>
+
+<section>
+<label>Load a CSV file: <input type="file" id="file" accept=".csv,text/csv"></label>
+<textarea id="input" placeholder="id,name,city&#10;1,Ana,Oslo&#10;2,Ben,Lima&#10;3,Cid,Rome"></textarea>
+<div>
+<label>Data rows per part: <input type="number" id="per" value="1000" min="1" step="1"></label>
+<button id="split">Split CSV</button>
+</div>
+<p id="status"></p>
+<p id="error" role="alert"></p>
+<div id="parts"></div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<ol>
+<li>Paste CSV text or load a .csv file, and set how many data rows each part should contain.</li>
+<li>The first row is treated as the header and repeated at the top of every part, so each part is a valid standalone CSV. The last part simply holds the remaining rows if the total does not divide evenly.</li>
+<li>Quoted fields (including embedded commas and line breaks) are parsed correctly, and empty lines are skipped.</li>
+<li>Copy any part or download it as its own CSV file (part-1.csv, part-2.csv, …).</li>
+</ol>
+<p>All processing happens locally in your browser; nothing is sent to a server.</p>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<h3>Is my data uploaded?</h3>
+<p>No. The CSV is parsed and split locally in your browser and never leaves your device.</p>
+<h3>Does the row count include the header?</h3>
+<p>No. The number you set is data rows per part; the header is added on top of that in every part. For example, 5,000 data rows split at 1,000 per part gives 5 parts of 1,001 lines each including the header.</p>
+<h3>What about messy data — duplicates, mixed delimiters, stray spaces?</h3>
+<p>Splitting does not clean the data itself. Clean the file first with the <a href="https://worriedly-milo-989.rehost.page/">free CSV Cleaner (up to 50 rows)</a>, or the full <a href="https://payhip.com/b/QKy7D">CSV Cleaner Toolkit — $19 one-time on Payhip</a> (also on <a href="https://bailey3039.gumroad.com/l/hipnp">Gumroad</a>) for unlimited rows and batch cleaning.</p>
+</section>
+</main>
+<footer>
+<p>Disclosure: this free tool is provided by the makers of CSV Cleaner Toolkit. The $19 Payhip and Gumroad links above are our own product; buying it supports keeping these free tools online. Price is a one-time payment, not a subscription.</p>
+<p><a href="tools.html">More free CSV &amp; invoice tools</a> · Free CSV Cleaner: <a href="https://worriedly-milo-989.rehost.page/">worriedly-milo-989.rehost.page</a> · CSV Cleaner Toolkit $19: <a href="https://payhip.com/b/QKy7D">payhip.com/b/QKy7D</a></p>
+</footer>
+<script>
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  var rows=[],row=[],field='',inQuotes=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQuotes){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQuotes=false; }
+      else field+=c;
+    }else if(c==='"'&&field===''){ inQuotes=true; }
+    else if(c===','){ row.push(field); field=''; }
+    else if(c==='\r'||c==='\n'){
+      if(c==='\r'&&text[i+1]==='\n') i++;
+      row.push(field); field='';
+      if(row.length>1||row[0]!=='') rows.push(row);
+      row=[];
+    }else field+=c;
+  }
+  if(inQuotes) throw new Error('Unclosed quoted field in CSV input.');
+  if(field!==''||row.length){ row.push(field); if(row.length>1||row[0]!=='') rows.push(row); }
+  return rows;
+}
+function splitRows(rows,per){
+  if(!rows.length) throw new Error('No CSV rows found.');
+  if(!Number.isInteger(per)||per<1) throw new Error('Rows per part must be a whole number of at least 1.');
+  var header=rows[0],data=rows.slice(1);
+  if(!data.length) throw new Error('CSV has a header but no data rows to split.');
+  var parts=[];
+  for(var i=0;i<data.length;i+=per){
+    parts.push([header].concat(data.slice(i,i+per)));
+  }
+  return parts;
+}
+function toCSV(rows){
+  return rows.map(function(r){
+    return r.map(function(f){ return /[",\r\n]/.test(f)?'"'+f.replace(/"/g,'""')+'"':f; }).join(',');
+  }).join('\n')+'\n';
+}
+if(typeof document!=='undefined'){
+  var input=document.getElementById('input'),status=document.getElementById('status'),
+      error=document.getElementById('error'),partsDiv=document.getElementById('parts');
+  document.getElementById('file').addEventListener('change',function(e){
+    var f=e.target.files[0]; if(!f) return;
+    f.text().then(function(t){ input.value=t; status.textContent='Loaded '+f.name+' locally.'; });
+  });
+  document.getElementById('split').addEventListener('click',function(){
+    error.textContent=''; partsDiv.innerHTML='';
+    try{
+      var rows=parseCSV(input.value);
+      var per=Number(document.getElementById('per').value);
+      var parts=splitRows(rows,per);
+      status.textContent='Split '+(rows.length-1)+' data rows into '+parts.length+' part(s) of up to '+per+' data rows each, header repeated in every part.';
+      parts.forEach(function(part,idx){
+        var csv=toCSV(part);
+        var div=document.createElement('div'); div.className='part';
+        var h=document.createElement('h3');
+        h.textContent='Part '+(idx+1)+' — '+(part.length-1)+' data rows + header';
+        var pre=document.createElement('pre'); pre.textContent=csv;
+        var copyBtn=document.createElement('button'); copyBtn.className='small'; copyBtn.textContent='Copy part '+(idx+1);
+        copyBtn.addEventListener('click',function(){ navigator.clipboard.writeText(csv); status.textContent='Part '+(idx+1)+' copied.'; });
+        var dlBtn=document.createElement('button'); dlBtn.className='small'; dlBtn.textContent='Download part-'+(idx+1)+'.csv';
+        dlBtn.addEventListener('click',function(){
+          var a=document.createElement('a');
+          a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+          a.download='part-'+(idx+1)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
+        });
+        div.appendChild(h); div.appendChild(pre); div.appendChild(copyBtn); div.appendChild(dlBtn);
+        partsDiv.appendChild(div);
+      });
+    }catch(e){ error.textContent=e.message; }
+  });
+}
+</script>
+</body>
+</html>
