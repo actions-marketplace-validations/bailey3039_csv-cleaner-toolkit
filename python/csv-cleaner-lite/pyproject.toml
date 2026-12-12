@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-cleaner-lite"
+version = "0.1.0"
+description = "Free lite CSV cleaner CLI: trims cells, drops empty rows, dedupes rows (free tier up to 50 data rows)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["csv", "cleaner", "cli", "dedupe"]
+
+[project.urls]
+Homepage = "https://payhip.com/b/QKy7D?utm_campaign=pypi_csv"
+Repository = "https://github.com/bailey3039/csv-cleaner-toolkit"
+
+[project.scripts]
+csv-cleaner-lite = "csv_cleaner_lite:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
