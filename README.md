@@ -57,10 +57,10 @@ Carol,carol@example.com,Rome
 
 ## GitHub Action
 
-Clean CSV files in CI with this repository as a composite Action:
+Clean CSV files in CI with this repository as a composite Action — listed on the GitHub Marketplace: https://github.com/marketplace/actions/csv-cleaner-toolkit-action
 
 ```yaml
-- uses: bailey3039/csv-cleaner-toolkit@v1.1.0
+- uses: bailey3039/csv-cleaner-toolkit@v1.1.1
   with:
     input: data/messy.csv
     output: data/cleaned.csv
