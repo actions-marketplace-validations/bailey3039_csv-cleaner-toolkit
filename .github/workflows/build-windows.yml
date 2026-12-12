@@ -1,0 +1,87 @@
+name: Build Windows portable (winget)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-windows.yml"
+      - "lite/csv-cleaner-lite.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build csv-cleaner.exe with PyInstaller
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --onefile --name csv-cleaner lite/csv-cleaner-lite.py
+      - name: Self-test the exe
+        shell: pwsh
+        run: |
+          .\dist\csv-cleaner.exe --version
+          if ($LASTEXITCODE -ne 0) { throw "version failed" }
+          @"
+          name,email,city
+           Alice , ALICE@Example.com , Berlin
+          Bob,bob@example.com,Paris
+           Alice , ALICE@Example.com , Berlin
+
+          Carol ,carol@example.com, Rome
+          "@ | Set-Content -Encoding utf8 sample.csv
+          .\dist\csv-cleaner.exe sample.csv -o cleaned.csv --report report.json
+          if ($LASTEXITCODE -ne 0) { throw "clean failed" }
+          $cleaned = Get-Content cleaned.csv -Raw
+          Write-Host $cleaned
+          if ($cleaned -notmatch "Alice,alice@example.com,Berlin") { throw "trim/email normalize failed" }
+          if ((Get-Content cleaned.csv).Count -ne 4) { throw "dedupe/empty-row failed" }
+          $big = @("name,email") + (1..51 | ForEach-Object { "User$_,user$_@example.com" })
+          $big | Set-Content -Encoding utf8 big.csv
+          .\dist\csv-cleaner.exe big.csv -o big-cleaned.csv
+          if ($LASTEXITCODE -eq 0) { throw "50-row lite limit not enforced" }
+          Write-Host "50-row limit enforced, exit=$LASTEXITCODE"
+          exit 0
+      - name: Package portable zip and checksum
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force staging | Out-Null
+          Copy-Item dist\csv-cleaner.exe staging\
+          @"
+          CSV Cleaner Lite 1.2.0 (Windows portable, free)
+
+          Usage: csv-cleaner input.csv -o cleaned.csv --report report.json
+          Trims whitespace, drops empty rows and duplicates, normalizes
+          emails to lowercase. Free lite edition cleans up to 50 rows.
+          Full toolkit (unlimited rows, `$19 one-time):
+          https://payhip.com/b/QKy7D
+          "@ | Set-Content -Encoding utf8 staging\README.txt
+          Compress-Archive -Path staging\* -DestinationPath csv-cleaner-lite-1.2.0-windows.zip -Force
+          $hash = (Get-FileHash csv-cleaner-lite-1.2.0-windows.zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  csv-cleaner-lite-1.2.0-windows.zip" | Set-Content -Encoding ascii csv-cleaner-lite-1.2.0-windows.zip.sha256
+          Write-Host "SHA256=$hash"
+      - name: Publish release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = "CSV Cleaner Lite 1.2.0 Windows portable (free, up to 50 rows). Full toolkit `$19: https://payhip.com/b/QKy7D"
+          gh release view v1.2.0 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v1.2.0 csv-cleaner-lite-1.2.0-windows.zip csv-cleaner-lite-1.2.0-windows.zip.sha256 --title "CSV Cleaner Lite 1.2.0 (Windows portable)" --notes $notes
+          } else {
+            gh release upload v1.2.0 csv-cleaner-lite-1.2.0-windows.zip csv-cleaner-lite-1.2.0-windows.zip.sha256 --clobber
+          }
+          if ($LASTEXITCODE -ne 0) { throw "release publish failed" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: csv-cleaner-lite-windows
+          path: |
+            csv-cleaner-lite-1.2.0-windows.zip
+            csv-cleaner-lite-1.2.0-windows.zip.sha256
