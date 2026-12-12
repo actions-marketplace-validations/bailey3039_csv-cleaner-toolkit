@@ -66,3 +66,16 @@ steps; it does not include every feature of the full toolkit.
 
 - **Free browser version (up to 50 rows):** https://worriedly-milo-989.rehost.page/?utm_source=github&utm_medium=action&utm_campaign=gh_action_csv
 - **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_source=github&utm_medium=action&utm_campaign=gh_action_csv
+
+## Container image (free lite)
+
+```bash
+docker pull ghcr.io/bailey3039/csv-cleaner-lite:latest
+docker run --rm -v "$PWD:/work" ghcr.io/bailey3039/csv-cleaner-lite:latest /work/messy.csv -o /work/cleaned.csv
+```
+
+Trims whitespace, removes duplicate and empty rows, and lowercases email
+columns (Python standard library only). This free lite image covers those
+basic steps; it does not include every feature of the full toolkit.
+
+- **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_campaign=ghcr_csv
