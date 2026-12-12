@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change Case in CSV — Uppercase, Lowercase, Title &amp; Sentence Case, Free</title>
+<meta name="description" content="Paste a CSV and convert field text to UPPERCASE, lowercase, Title Case or Sentence case — all fields or one column. Free, local, no upload.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1a1a2e;background:#f7f8fa;line-height:1.6}
+main{max-width:820px;margin:0 auto;padding:48px 20px}
+h1{font-size:2rem;margin:0 0 8px}.tag{color:#444}
+section{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+label{display:block;margin:12px 0 4px;font-weight:600}
+textarea,input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:.95rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+input[type=checkbox]{width:auto}
+button{background:#111;color:#fff;border:0;padding:12px 22px;border-radius:8px;font-weight:600;cursor:pointer;margin:16px 8px 0 0}
+#err{color:#b00020;font-weight:600;margin-top:12px}
+.cta{display:inline-block;background:#111;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;margin:8px 8px 8px 0}
+.cta.free{background:#fff;color:#0a7d3b;border:2px solid #0a7d3b}
+footer{max-width:820px;margin:0 auto;padding:24px 20px 48px;color:#555;font-size:.95rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Change Case in CSV","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert CSV field text to uppercase, lowercase, title case or sentence case, for all fields or one column. Runs locally in your browser."}
+</script>
+</head>
+<body>
+<main>
+<h1>Change Case in CSV</h1>
+<p class="tag">Paste or load a CSV and convert its text to UPPERCASE, lowercase, Title Case or Sentence case — across all fields, or in just one column picked by header name or 1-based column number. Quoted fields (commas, line breaks and doubled quotes inside quotes) keep their structure. Everything runs locally in your browser — nothing is uploaded.</p>
+
+<section>
+<label for="csv">Your CSV (first row = header)</label>
+<textarea id="csv" rows="8" placeholder="name,city,note&#10;ann lee,OSLO,hello WORLD"></textarea>
+<label for="file">…or load a .csv file</label>
+<input id="file" type="file" accept=".csv,text/csv">
+<label for="mode">Convert to</label>
+<select id="mode">
+<option value="upper">UPPERCASE</option>
+<option value="lower">lowercase</option>
+<option value="title">Title Case (Each Word Capitalized)</option>
+<option value="sentence">Sentence case (first letter capitalized)</option>
+</select>
+<label for="scope">Apply to</label>
+<select id="scope">
+<option value="all">All fields</option>
+<option value="column">One column only</option>
+</select>
+<label for="col">Column (name or 1-based number — only used for “One column only”)</label>
+<input id="col" type="text" placeholder="e.g. name — or 1">
+<label><input id="header" type="checkbox"> Also convert the header row (otherwise headers are left unchanged)</label>
+<button id="go" type="button">Change case</button>
+<button id="copy" type="button">Copy result</button>
+<button id="dl" type="button">Download result</button>
+<div id="err"></div>
+<label for="out">Result</label>
+<textarea id="out" rows="8" readonly></textarea>
+</section>
+
+<section>
+<h2>FAQ</h2>
+<p><strong>What does each mode do?</strong> UPPERCASE and lowercase convert every letter. Title Case capitalizes the first letter of each word and lowercases the rest. Sentence case lowercases the field, then capitalizes its first letter.</p>
+<p><strong>Can I convert just one column?</strong> Yes — choose “One column only” and name the column by its header or its 1-based number. Other columns are returned unchanged.</p>
+<p><strong>Are headers converted?</strong> Only if you tick “Also convert the header row”. By default headers stay exactly as they are, so column names your other tools expect do not change.</p>
+<p><strong>What if the column name is misspelled?</strong> You get a clear error naming the problem, plus the header names that do exist. Nothing is silently converted.</p>
+<p><strong>Is my data uploaded?</strong> No. Parsing and converting run entirely in this browser tab.</p>
+</section>
+
+<section>
+<h2>Messy CSVs every week?</h2>
+<p>CSV Cleaner Toolkit cleans delimiters, duplicates, empty rows and columns and more, locally in your browser.</p>
+<p><a class="cta free" href="https://worriedly-milo-989.rehost.page/">Try the free browser version (up to 50 rows)</a>
+<a class="cta" href="https://payhip.com/b/QKy7D">Get the full toolkit — $19 one-time</a>
+<a class="cta" href="https://bailey3039.gumroad.com/l/hipnp">Also on Gumroad — $19</a></p>
+<p><a href="tools.html">More free CSV &amp; invoice tools</a></p>
+</section>
+</main>
+<footer><p>CSV Cleaner Toolkit — clean CSV files locally and privately.</p></footer>
+<script>
+// CORE START
+function parseCSV(text){
+  if(text===null||text===undefined||String(text).trim()==='') throw new Error('CSV input is empty.');
+  text=String(text).replace(/^\uFEFF/,'');
+  var rows=[],row=[],field='',inQ=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){
+        if(text[i+1]==='"'){field+='"';i++;}
+        else inQ=false;
+      }else field+=c;
+    }else if(c==='"'&&field===''){inQ=true;}
+    else if(c===','){row.push(field);field='';}
+    else if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(field);field='';rows.push(row);row=[];
+    }else field+=c;
+  }
+  if(inQ) throw new Error('Unclosed quoted field in CSV input.');
+  if(field!==''||row.length){row.push(field);rows.push(row);}
+  rows=rows.filter(function(r){return !(r.length===1&&r[0]==='');});
+  if(!rows.length) throw new Error('CSV input is empty.');
+  return rows;
+}
+function escCSV(v){
+  v=(v===undefined||v===null)?'':String(v);
+  return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+function resolveCol(header,p){
+  p=(p===null||p===undefined)?'':String(p).trim();
+  if(p==='') throw new Error('Enter the column to convert (name or number), or switch to “All fields”.');
+  if(/^\d+$/.test(p)){
+    var n=parseInt(p,10);
+    if(n<1||n>header.length) throw new Error('Column number '+n+' is out of range (1-'+header.length+').');
+    return n-1;
+  }
+  var j=header.indexOf(p);
+  if(j<0) throw new Error('Column "'+p+'" not found. Available columns: '+header.join(', '));
+  return j;
+}
+function convertCase(v,mode){
+  v=(v===undefined||v===null)?'':String(v);
+  if(mode==='upper') return v.toUpperCase();
+  if(mode==='lower') return v.toLowerCase();
+  if(mode==='title') return v.toLowerCase().replace(/(^|[^\p{L}\p{N}])(\p{L})/gu,function(m,pre,ch){return pre+ch.toUpperCase();});
+  if(mode==='sentence'){
+    var s=v.toLowerCase();
+    return s.replace(/\p{L}/u,function(ch){return ch.toUpperCase();});
+  }
+  throw new Error('Unknown conversion mode "'+mode+'". Choose uppercase, lowercase, title or sentence.');
+}
+function changeCase(text,mode,scope,column,includeHeader){
+  if(['upper','lower','title','sentence'].indexOf(mode)<0)
+    throw new Error('Unknown conversion mode "'+mode+'". Choose uppercase, lowercase, title or sentence.');
+  if(scope!=='all'&&scope!=='column')
+    throw new Error('Unknown scope "'+scope+'". Choose all fields or one column.');
+  var rows=parseCSV(text);
+  var header=rows[0];
+  var target=(scope==='column')?resolveCol(header,column):-1;
+  var out=rows.map(function(r,ri){
+    var cells=header.map(function(_,j){
+      var v=(r[j]===undefined?'':r[j]);
+      if(ri===0&&!includeHeader) return v;
+      if(target>=0&&j!==target) return v;
+      return convertCase(v,mode);
+    });
+    return cells.map(escCSV).join(',');
+  });
+  return {csv:out.join('\n'),rows:rows.length-1,mode:mode,scope:scope};
+}
+// CORE END
+var $=function(id){return document.getElementById(id);};
+$('file').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;
+  var rd=new FileReader();rd.onload=function(){$('csv').value=rd.result;};rd.readAsText(f);
+});
+$('go').addEventListener('click',function(){
+  $('err').textContent='';
+  try{$('out').value=changeCase($('csv').value,$('mode').value,$('scope').value,$('col').value,$('header').checked).csv;}
+  catch(e){$('err').textContent=e.message;$('out').value='';}
+});
+$('copy').addEventListener('click',function(){
+  if($('out').value&&navigator.clipboard)navigator.clipboard.writeText($('out').value);
+});
+$('dl').addEventListener('click',function(){
+  if(!$('out').value)return;
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/csv'}));
+  a.download='case-changed.csv';a.click();URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
