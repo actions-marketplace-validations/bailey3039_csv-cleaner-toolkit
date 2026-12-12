@@ -17,11 +17,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sync Docker Hub overview from DOCKERHUB.md
-        uses: peter-evans/dockerhub-description@v4
-        with:
-          username: bailey3039
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-          repository: bailey3039/csv-cleaner-lite
-          short-description: "Clean messy CSV files locally in seconds — free lite edition up to 50 rows, no uploads, no account."
-          readme-filepath: ./DOCKERHUB.md
+      - name: Sync Docker Hub overview from DOCKERHUB.md via Hub API
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          token_secret = "".join(os.environ["DOCKERHUB_TOKEN"].split())
+          full_description = open("DOCKERHUB.md", encoding="utf-8").read()
+          short_description = "Clean messy CSV files locally in seconds - free lite edition up to 50 rows, no uploads, no account."[:100]
+
+          def call(method, url, payload, headers=None):
+              req = urllib.request.Request(
+                  url,
+                  data=json.dumps(payload).encode(),
+                  method=method,
+                  headers={"Content-Type": "application/json", **(headers or {})},
+              )
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      return resp.status, resp.read().decode()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()
+
+          status, body = call(
+              "POST",
+              "https://hub.docker.com/v2/users/login/",
+              {"username": "bailey3039", "password": token_secret},
+          )
+          print("login status:", status)
+          if status != 200:
+              print(body[:500])
+              raise SystemExit(1)
+          jwt = json.loads(body)["token"]
+
+          status, body = call(
+              "PATCH",
+              "https://hub.docker.com/v2/repositories/bailey3039/csv-cleaner-lite/",
+              {"description": short_description, "full_description": full_description},
+              {"Authorization": "JWT " + jwt},
+          )
+          print("patch status:", status)
+          print(body[:1000])
+          if status not in (200, 201):
+              raise SystemExit(1)
+          print("overview synced")
+          PY
