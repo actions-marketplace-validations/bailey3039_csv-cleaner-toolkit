@@ -98,3 +98,20 @@ Also on Docker Hub: https://hub.docker.com/r/bailey3039/csv-cleaner-lite
 
 - **Free browser version (up to 50 rows):** https://worriedly-milo-989.rehost.page/?utm_campaign=dockerhub_csv
 - **Full toolkit — $19 one-time:** https://payhip.com/b/QKy7D?utm_campaign=dockerhub_csv
+
+## Install the free lite CLI
+
+Prefer the command line? The free lite version (up to 50 rows per run) is available via PyPI, crates.io and Homebrew:
+
+```bash
+pip install csv-cleaner-lite
+cargo install csv-cleaner-lite
+brew tap bailey3039/tap
+brew install csv-cleaner
+```
+
+- PyPI: https://pypi.org/project/csv-cleaner-lite/?utm_source=github&utm_medium=readme&utm_campaign=readme_install
+- crates.io: https://crates.io/crates/csv-cleaner-lite?utm_source=github&utm_medium=readme&utm_campaign=readme_install
+- Homebrew tap: https://github.com/bailey3039/homebrew-tap?utm_source=github&utm_medium=readme&utm_campaign=readme_install
+
+Need unlimited rows, batch cleaning and validation reports? The full toolkit is $19 one-time: https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=readme_install
