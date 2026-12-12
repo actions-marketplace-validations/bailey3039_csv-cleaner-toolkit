@@ -1,5 +1,5 @@
 name: 'CSV Cleaner Toolkit Action'
-description: 'Clean messy CSV files in CI: trim whitespace, remove duplicate and empty rows, normalize emails.'
+description: 'Clean a messy CSV in CI: trim whitespace, drop empty rows and columns, remove exact duplicate rows.'
 author: 'bailey3039'
 branding:
   icon: 'filter'
@@ -13,16 +13,26 @@ inputs:
     required: false
     default: 'cleaned.csv'
   dedupe:
-    description: 'Remove duplicate rows (true/false)'
+    description: 'Remove exact duplicate data rows (true/false)'
+    required: false
+    default: 'true'
+  drop-empty-columns:
+    description: 'Drop columns that are empty in every row (true/false)'
     required: false
     default: 'true'
 outputs:
   output:
     description: 'Path to the cleaned CSV file'
-    value: ${{ inputs.output }}
+    value: ${{ steps.clean.outputs.output }}
 runs:
   using: 'composite'
   steps:
-    - name: Clean CSV
+    - id: clean
       shell: bash
-      run: python3 "${{ github.action_path }}/clean_csv.py" --input "${{ inputs.input }}" --output "${{ inputs.output }}" --dedupe "${{ inputs.dedupe }}"
+      run: |
+        python3 "${{ github.action_path }}/clean_csv.py" \
+          --input "${{ inputs.input }}" \
+          --output "${{ inputs.output }}" \
+          --dedupe "${{ inputs.dedupe }}" \
+          --drop-empty-columns "${{ inputs.drop-empty-columns }}"
+        echo "output=${{ inputs.output }}" >> "$GITHUB_OUTPUT"

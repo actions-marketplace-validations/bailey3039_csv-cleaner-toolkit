@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clean a CSV file: trim cells, drop empty rows, dedupe, normalize emails."""
+"""Clean a CSV file: trim whitespace, drop empty rows/columns, remove exact duplicates."""
 import argparse, csv, sys
 
 def main():
@@ -7,28 +7,29 @@ def main():
     p.add_argument("--input", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--dedupe", default="true")
-    args = p.parse_args()
-    with open(args.input, newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.reader(f))
+    p.add_argument("--drop-empty-columns", default="true")
+    a = p.parse_args()
+    with open(a.input, newline="", encoding="utf-8-sig") as f:
+        rows = [[c.strip() for c in r] for r in csv.reader(f)]
+    rows = [r for r in rows if any(c for c in r)]
     if not rows:
-        open(args.output, "w").close(); print("rows_in=0 rows_out=0"); return
-    header = [c.strip() for c in rows[0]]
-    email_cols = [i for i, h in enumerate(header) if "email" in h.lower()]
-    seen, out, dupes, empties = set(), [], 0, 0
-    for raw in rows[1:]:
-        row = [c.strip() for c in raw]
-        if not any(row):
-            empties += 1; continue
-        for i in email_cols:
-            if i < len(row):
-                row[i] = row[i].lower()
-        key = tuple(row)
-        if args.dedupe.lower() == "true" and key in seen:
-            dupes += 1; continue
-        seen.add(key); out.append(row)
-    with open(args.output, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(header); w.writerows(out)
-    print(f"rows_in={len(rows)-1} rows_out={len(out)} duplicates_removed={dupes} empty_rows_removed={empties}")
+        print("rows_in=0 rows_out=0"); open(a.output,"w").close(); return
+    width = max(len(r) for r in rows)
+    rows = [r + [""]*(width-len(r)) for r in rows]
+    if a.drop_empty_columns.lower() == "true":
+        keep = [i for i in range(width) if any(r[i] for r in rows)]
+        rows = [[r[i] for i in keep] for r in rows]
+    rows_in = len(rows)
+    if a.dedupe.lower() == "true" and len(rows) > 1:
+        seen, out = set(), [rows[0]]
+        for r in rows[1:]:
+            t = tuple(r)
+            if t not in seen:
+                seen.add(t); out.append(r)
+        rows = out
+    with open(a.output, "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    print(f"rows_in={rows_in} rows_out={len(rows)} duplicates_removed={rows_in-len(rows)}")
 
 if __name__ == "__main__":
     main()
