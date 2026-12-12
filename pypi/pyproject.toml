@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-cleaner-lite"
+version = "0.1.0"
+description = "Clean a CSV file: trim whitespace, drop empty rows/columns, remove exact duplicates (free lite)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://payhip.com/b/QKy7D?utm_campaign=pypi_csv"
+"Free browser version" = "https://worriedly-milo-989.rehost.page/"
+
+[project.scripts]
+csv-cleaner-lite = "csv_cleaner_lite:main"
+
+[tool.setuptools]
+packages = ["csv_cleaner_lite"]
