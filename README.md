@@ -4,6 +4,12 @@ Clean messy CSV files in seconds — locally, privately, no uploads, no account.
 
 **[Try the free version (up to 50 rows)](https://worriedly-milo-989.rehost.page/)** · **[Get the full toolkit — $19 one-time](https://payhip.com/b/QKy7D)**
 
+## Where to get it
+
+- **itch.io page:** https://bailey3039.itch.io/csv-cleaner-toolkit
+- **Full toolkit — $19 one-time (Payhip):** https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=github_csv
+- **Also on Gumroad:** https://bailey3039.gumroad.com/l/hipnp
+
 ## What it does
 
 - Removes duplicate rows and empty rows automatically
