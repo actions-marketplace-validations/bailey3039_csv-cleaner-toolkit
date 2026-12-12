@@ -1,0 +1,27 @@
+name: Publish Docker Hub image
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - lite/**
+      - .github/workflows/publish-dockerhub.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+      - name: Build and push
+        run: |
+          docker build -t bailey3039/csv-cleaner-lite:latest -t bailey3039/csv-cleaner-lite:0.1.0 .
+          docker push bailey3039/csv-cleaner-lite:latest
+          docker push bailey3039/csv-cleaner-lite:0.1.0
+          docker inspect --format='{{index .RepoDigests 0}}' bailey3039/csv-cleaner-lite:latest
