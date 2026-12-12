@@ -101,7 +101,7 @@ Also on Docker Hub: https://hub.docker.com/r/bailey3039/csv-cleaner-lite
 
 ## Install the free lite CLI
 
-Prefer the command line? The free lite version (up to 50 rows per run) is available via PyPI, crates.io, Homebrew and asdf:
+Prefer the command line? The free lite version (up to 50 rows per run) is available via PyPI, crates.io, Homebrew, asdf and Scoop (Windows):
 
 ```bash
 pip install csv-cleaner-lite
@@ -110,11 +110,14 @@ brew tap bailey3039/tap
 brew install csv-cleaner
 asdf plugin add csv-cleaner https://github.com/bailey3039/asdf-csv-cleaner
 asdf install csv-cleaner 0.1.0
+scoop bucket add bailey3039 https://github.com/bailey3039/scoop-bucket
+scoop install csv-cleaner
 ```
 
 - PyPI: https://pypi.org/project/csv-cleaner-lite/?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - crates.io: https://crates.io/crates/csv-cleaner-lite?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - Homebrew tap: https://github.com/bailey3039/homebrew-tap?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - asdf plugin: https://github.com/bailey3039/asdf-csv-cleaner?utm_source=github&utm_medium=readme&utm_campaign=readme_install
+- Scoop bucket: https://github.com/bailey3039/scoop-bucket?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 
 Need unlimited rows, batch cleaning and validation reports? The full toolkit is $19 one-time: https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=readme_install
