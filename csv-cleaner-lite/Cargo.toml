@@ -1,6 +1,6 @@
 [package]
 name = "csv-cleaner-lite"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Free lite CSV cleaner CLI: trims cells, drops empty rows, dedupes rows (free tier up to 50 data rows)"
