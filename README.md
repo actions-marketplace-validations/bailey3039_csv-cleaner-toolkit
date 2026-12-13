@@ -117,6 +117,7 @@ asdf install csv-cleaner 0.1.0
 scoop bucket add bailey3039 https://github.com/bailey3039/scoop-bucket
 scoop install csv-cleaner
 deno add jsr:@bailey3039/csv-cleaner-lite
+nix run github:bailey3039/csv-cleaner-toolkit -- --help
 ```
 
 - PyPI: https://pypi.org/project/csv-cleaner-lite/?utm_source=github&utm_medium=readme&utm_campaign=readme_install
