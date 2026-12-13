@@ -121,6 +121,6 @@ deno add jsr:@bailey3039/csv-cleaner-lite
 - Homebrew tap: https://github.com/bailey3039/homebrew-tap?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - asdf plugin: https://github.com/bailey3039/asdf-csv-cleaner?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - Scoop bucket: https://github.com/bailey3039/scoop-bucket?utm_source=github&utm_medium=readme&utm_campaign=readme_install
-- JSR: https://jsr.io/@bailey3039/csv-cleaner-lite
+- JSR (Deno): https://jsr.io/@bailey3039/csv-cleaner-lite
 
 Need unlimited rows, batch cleaning and validation reports? The full toolkit is $19 one-time: https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=readme_install
