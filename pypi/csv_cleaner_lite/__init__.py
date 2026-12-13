@@ -2,6 +2,10 @@
 """Clean a CSV file: trim whitespace, drop empty rows/columns, remove exact duplicates."""
 import argparse, csv, sys
 
+FREE_ROW_LIMIT = 50
+FULL_VERSION_URL = "https://payhip.com/b/QKy7D?utm_source=pypi&utm_medium=cli&utm_campaign=csv_cli_overlimit"
+BUNDLE_URL = "https://bailey3039.gumroad.com/l/pfjeif?utm_source=pypi&utm_medium=cli&utm_campaign=csv_cli_overlimit_bundle"
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input", required=True)
@@ -30,6 +34,11 @@ def main():
     with open(a.output, "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(rows)
     print(f"rows_in={rows_in} rows_out={len(rows)} duplicates_removed={rows_in-len(rows)}")
+    data_rows = max(rows_in - 1, 0)
+    if data_rows > FREE_ROW_LIMIT:
+        print(f"note: this file has {data_rows} data rows, beyond the {FREE_ROW_LIMIT}-row free lite limit; it was cleaned in full this time.")
+        print(f"For batch cleaning of whole folders, column rules and reporting, the full CSV Cleaner Toolkit ($19, one-time) is at {FULL_VERSION_URL}")
+        print(f"Bundle with InvoiceSheet ($29): both for $39 at {BUNDLE_URL}")
 
 if __name__ == "__main__":
     main()
