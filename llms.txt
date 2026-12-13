@@ -1,0 +1,23 @@
+# CSV Cleaner Toolkit
+
+> Clean messy CSV files locally in your browser — remove duplicate and empty rows, trim whitespace, normalize emails, and get a validation report. No uploads; your data never leaves your machine.
+
+## Try and buy
+
+- [Free version (up to 50 rows)](https://worriedly-milo-989.rehost.page/?utm_source=llms_txt&utm_medium=referral&utm_campaign=llms_txt): Clean CSV files of up to 50 rows for free in the browser.
+- [Full toolkit — $19 one-time on Payhip](https://payhip.com/b/QKy7D?utm_source=llms_txt&utm_medium=referral&utm_campaign=llms_txt): Unlimited rows, batch cleaning, and validation reports; local tool plus documentation, no subscription.
+- [Full toolkit — $19 one-time on Gumroad](https://bailey3039.gumroad.com/l/hipnp?utm_source=llms_txt&utm_medium=referral&utm_campaign=llms_txt): Same full toolkit via Gumroad.
+- [Bundle with InvoiceSheet — $39 one-time](https://bailey3039.gumroad.com/l/pfjeif?utm_source=llms_txt&utm_medium=referral&utm_campaign=llms_txt): CSV Cleaner Toolkit ($19) + InvoiceSheet ($29) together for $39, saving $9; both run 100% locally.
+
+## Key pages
+
+- [Homepage](https://bailey3039.github.io/csv-cleaner-toolkit/): Product overview, pricing, and install options.
+- [Free tools](https://bailey3039.github.io/csv-cleaner-toolkit/tools.html): Free single-purpose CSV tools (trim whitespace, remove duplicates, sort, split, merge, and more).
+- [GitHub repository](https://github.com/bailey3039/csv-cleaner-toolkit): Source, README, and usage examples.
+- [csv-cleaner-lite on PyPI](https://pypi.org/project/csv-cleaner-lite/): Free lite command-line version.
+- [CSV Cleaner Lite on Open VSX](https://open-vsx.org/extension/bailey3039/csv-cleaner-lite): Free lite editor extension for VS Code-compatible editors.
+
+## Facts
+
+- Pricing: free version up to 50 rows; full toolkit $19 one-time; bundle with InvoiceSheet $39 one-time. No subscription.
+- Privacy: runs locally; files are not uploaded.
