@@ -102,10 +102,13 @@ Also on Docker Hub: https://hub.docker.com/r/bailey3039/csv-cleaner-lite
 
 ## Install the free lite CLI
 
-Prefer the command line? The free lite version (up to 50 rows per run) is available via PyPI, crates.io, Homebrew, asdf, Scoop (Windows) and JSR (Deno):
+Prefer the command line? The free lite version (up to 50 rows per run) is available via PyPI (pip/pipx/uvx/mise), crates.io, Homebrew, asdf, Scoop (Windows) and JSR (Deno):
 
 ```bash
 pip install csv-cleaner-lite
+pipx install csv-cleaner-lite
+uvx csv-cleaner-lite
+mise use pypi:csv-cleaner-lite
 cargo install csv-cleaner-lite
 brew tap bailey3039/tap
 brew install csv-cleaner
