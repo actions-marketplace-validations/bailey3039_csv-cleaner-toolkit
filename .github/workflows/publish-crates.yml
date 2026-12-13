@@ -16,7 +16,7 @@ jobs:
       - name: Check if version already on crates.io
         id: check
         run: |
-          code=$(curl -s -o /tmp/crate.json -w "%{http_code}" -A "csv-cleaner-lite-publish (github.com/bailey3039/csv-cleaner-toolkit)" https://crates.io/api/v1/crates/csv-cleaner-lite/0.1.1)
+          code=$(curl -s -o /tmp/crate.json -w "%{http_code}" -A "csv-cleaner-lite-publish (github.com/bailey3039/csv-cleaner-toolkit)" https://crates.io/api/v1/crates/csv-cleaner-lite/0.1.2)
           echo "http_code=$code"
           if [ "$code" = "200" ]; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
       - name: Test
