@@ -5,12 +5,16 @@ Free lite edition: cleans up to 50 data rows. Trims whitespace, drops
 empty rows, dedupes, normalizes emails to lowercase, and writes a
 validation report. Full toolkit (unlimited rows, $19):
 https://payhip.com/b/QKy7D
+Bundle with InvoiceSheet ($29): both for $39:
+https://bailey3039.gumroad.com/l/pfjeif
 """
 
 import argparse, csv, json, sys
 
-VERSION = "1.2.0"
+VERSION = "0.1.2"
 MAX_ROWS = 50
+FULL_VERSION_URL = "https://payhip.com/b/QKy7D?utm_source=docker&utm_medium=cli&utm_campaign=csv_cli_overlimit"
+BUNDLE_URL = "https://bailey3039.gumroad.com/l/pfjeif?utm_source=docker&utm_medium=cli&utm_campaign=csv_cli_overlimit_bundle"
 
 def clean(rows, dedupe=True, lower_email=True):
     report = {"rows_in": len(rows), "empty_dropped": 0, "dupes_dropped": 0,
@@ -49,17 +53,16 @@ def main():
     with open(a.input, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f); fields = reader.fieldnames or []
         rows = list(reader)
-    if len(rows) > MAX_ROWS:
-        print(f"CSV Cleaner Lite cleans up to {MAX_ROWS} rows "
-              f"(this file has {len(rows)}). Full toolkit with unlimited rows: "
-              "https://payhip.com/b/QKy7D", file=sys.stderr)
-        return 2
     out, report = clean(rows, dedupe=not a.keep_dupes)
     with open(a.output, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(out)
     json.dump(report, open(a.report, "w"), indent=2)
     print(json.dumps(report, indent=2))
     print(f"wrote {a.output} and {a.report}")
+    if len(rows) > MAX_ROWS:
+        print(f"note: this file has {len(rows)} data rows, beyond the {MAX_ROWS}-row free lite limit; it was cleaned in full this time.")
+        print(f"For batch cleaning of whole folders, column rules and reporting, the full CSV Cleaner Toolkit ($19, one-time) is at {FULL_VERSION_URL}")
+        print(f"Bundle with InvoiceSheet ($29): both for $39 at {BUNDLE_URL}")
     return 0
 
 if __name__ == "__main__":
