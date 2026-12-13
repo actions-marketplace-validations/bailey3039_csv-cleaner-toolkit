@@ -122,5 +122,6 @@ deno add jsr:@bailey3039/csv-cleaner-lite
 - asdf plugin: https://github.com/bailey3039/asdf-csv-cleaner?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - Scoop bucket: https://github.com/bailey3039/scoop-bucket?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - JSR (Deno): https://jsr.io/@bailey3039/csv-cleaner-lite
+- Open VSX (VS Code extension, free up to 50 rows): https://open-vsx.org/extension/bailey3039/csv-cleaner-lite?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 
 Need unlimited rows, batch cleaning and validation reports? The full toolkit is $19 one-time: https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=readme_install
