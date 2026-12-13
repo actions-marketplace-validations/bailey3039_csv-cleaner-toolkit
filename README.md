@@ -46,6 +46,7 @@ Carol,carol@example.com,Rome
 
 - **Free version:** clean up to 50 rows in your browser — https://worriedly-milo-989.rehost.page/
 - **Full toolkit: $19 one-time** on Payhip — unlimited rows, local tool plus documentation — https://payhip.com/b/QKy7D
+- Bundle: InvoiceSheet + CSV Cleaner Toolkit together for $39 (separately $48, save $9): https://bailey3039.gumroad.com/l/pfjeif?utm_source=github&utm_medium=readme&utm_campaign=bundle_cross_sell
 
 ## FAQ
 
