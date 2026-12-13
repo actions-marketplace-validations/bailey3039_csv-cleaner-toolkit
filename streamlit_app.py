@@ -43,3 +43,5 @@ st.markdown("---")
 st.markdown("**[Get the full CSV Cleaner Toolkit — $19 one-time](https://payhip.com/b/QKy7D?utm_campaign=streamlit_csv)** "
             "(unlimited rows, runs locally) · "
             "[Free browser version](https://worriedly-milo-989.rehost.page/)")
+st.markdown("**[Bundle: InvoiceSheet + CSV Cleaner Toolkit — $39 together](https://bailey3039.gumroad.com/l/pfjeif?utm_source=streamlit&utm_medium=demo&utm_campaign=bundle_cross_sell)** "
+            "(separately $48, save $9)")
