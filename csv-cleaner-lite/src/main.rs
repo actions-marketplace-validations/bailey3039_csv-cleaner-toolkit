@@ -90,6 +90,7 @@ fn main() {
     if args.is_empty() || args[0] == "-h" || args[0] == "--help" {
         eprintln!("Usage: csv-cleaner-lite <input.csv> [-o cleaned.csv]");
         eprintln!("Free lite tier: up to {} data rows. Full version ($19): https://payhip.com/b/QKy7D", FREE_ROW_LIMIT);
+        eprintln!("Bundle ($39, CSV Cleaner + InvoiceSheet): https://bailey3039.gumroad.com/l/pfjeif?utm_source=crates&utm_campaign=bundle_cross_sell");
         exit(if args.is_empty() { 2 } else { 0 });
     }
     let input = &args[0];
@@ -126,6 +127,10 @@ fn main() {
                 if truncated > 0 { format!(", {} rows over free {}-row limit truncated", truncated, FREE_ROW_LIMIT) } else { String::new() });
         }
         None => print!("{}", buf),
+    }
+    if truncated > 0 {
+        eprintln!("note: {} rows over the free {}-row limit were truncated. Full version ($19, unlimited + batch + reports): https://payhip.com/b/QKy7D", truncated, FREE_ROW_LIMIT);
+        eprintln!("Bundle deal: CSV Cleaner Toolkit ($19) + InvoiceSheet ($29) = $48 separately; get both for $39 (save $9): https://bailey3039.gumroad.com/l/pfjeif?utm_source=crates&utm_campaign=bundle_cross_sell");
     }
 }
 
