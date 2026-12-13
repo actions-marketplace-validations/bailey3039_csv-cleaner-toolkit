@@ -20,7 +20,7 @@ jobs:
         run: printf '%s' "$(printf %s "$DOCKERHUB_TOKEN" | tr -d '[:space:]')" | docker login -u bailey3039 --password-stdin
       - name: Build and push
         run: |
-          docker build -t bailey3039/csv-cleaner-lite:latest -t bailey3039/csv-cleaner-lite:0.1.0 .
+          docker build -t bailey3039/csv-cleaner-lite:latest -t bailey3039/csv-cleaner-lite:0.1.2 .
           docker push bailey3039/csv-cleaner-lite:latest
-          docker push bailey3039/csv-cleaner-lite:0.1.0
+          docker push bailey3039/csv-cleaner-lite:0.1.2
           docker inspect --format='{{index .RepoDigests 0}}' bailey3039/csv-cleaner-lite:latest
