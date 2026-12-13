@@ -1,6 +1,6 @@
 {
   "name": "@bailey3039/csv-cleaner-lite",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "exports": "./jsr/mod.ts",
   "publish": { "include": ["jsr.json", "jsr/mod.ts", "README.md"] }

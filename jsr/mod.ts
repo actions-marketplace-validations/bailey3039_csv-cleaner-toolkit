@@ -23,6 +23,8 @@ export interface CleanCsvResult {
   rowsKept: number;
   /** Number of data rows truncated by the lite limit. */
   rowsTruncated: number;
+  /** Upgrade message, present only when rows were truncated. */
+  upgradeMessage?: string;
 }
 function parseRow(line: string): string[] {
   const cells: string[] = [];
@@ -76,10 +78,19 @@ export function cleanCsv(input: string, options: CleanCsvOptions = {}): CleanCsv
     return true;
   }) : data;
   const kept = unique.slice(0, maxRows);
+  const rowsTruncated = unique.length - kept.length;
   const all = [header, ...kept];
-  return {
+  const result: CleanCsvResult = {
     csv: all.map((r) => r.map(formatCell).join(",")).join("\n") + "\n",
     rowsKept: kept.length,
-    rowsTruncated: unique.length - kept.length,
+    rowsTruncated,
   };
+  if (rowsTruncated > 0) {
+    result.upgradeMessage =
+      `csv-cleaner-lite: ${rowsTruncated} row(s) truncated at the ${maxRows}-row free lite limit. ` +
+      "Full CSV Cleaner Toolkit ($19): https://payhip.com/b/QKy7D?utm_campaign=jsr_csv " +
+      "Bundle with InvoiceSheet ($39): https://bailey3039.gumroad.com/l/pfjeif?utm_campaign=jsr_bundle";
+    console.warn(result.upgradeMessage);
+  }
+  return result;
 }
