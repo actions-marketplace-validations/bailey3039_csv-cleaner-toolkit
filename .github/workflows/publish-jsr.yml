@@ -1,0 +1,21 @@
+name: Publish to JSR
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "jsr.json"
+      - "jsr/**"
+      - ".github/workflows/publish-jsr.yml"
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno publish --dry-run
+      - run: deno publish
