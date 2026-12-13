@@ -1,0 +1,88 @@
+name: Publish InvoiceSheet Docker Hub image
+
+# The DOCKERHUB_TOKEN secret lives in this repository (set for
+# csv-cleaner-lite), so this workflow checks out the public
+# bailey3039/invoicesheet repo, builds its Dockerfile, smoke-tests it,
+# and pushes bailey3039/invoicesheet-lite to Docker Hub.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-invoicesheet-dockerhub.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out invoicesheet source
+        uses: actions/checkout@v4
+        with:
+          repository: bailey3039/invoicesheet
+          path: invoicesheet-src
+      - name: Build image
+        run: |
+          docker build -t bailey3039/invoicesheet-lite:latest \
+                       -t bailey3039/invoicesheet-lite:0.1.0 invoicesheet-src
+      - name: Smoke test (12 PDFs in, free limit 10 processed)
+        run: |
+          python3 invoicesheet-src/docker/smoke_test.py gen /tmp/invoices
+          docker run --rm -v /tmp/invoices:/work/invoices -v /tmp:/work/out \
+            bailey3039/invoicesheet-lite:latest \
+            /work/invoices -o /work/out/invoices.xlsx
+          python3 invoicesheet-src/docker/smoke_test.py verify /tmp/invoices.xlsx
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: printf '%s' "$(printf %s "$DOCKERHUB_TOKEN" | tr -d '[:space:]')" | docker login -u bailey3039 --password-stdin
+      - name: Push image
+        run: |
+          docker push bailey3039/invoicesheet-lite:latest
+          docker push bailey3039/invoicesheet-lite:0.1.0
+          docker inspect --format='{{index .RepoDigests 0}}' bailey3039/invoicesheet-lite:latest
+      - name: Sync Docker Hub overview from invoicesheet DOCKER.md
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+
+          token_secret = "".join(os.environ["DOCKERHUB_TOKEN"].split())
+          full_description = open("invoicesheet-src/DOCKER.md", encoding="utf-8").read()
+          full_description = full_description.replace(
+              "ghcr.io/bailey3039/invoicesheet-lite", "bailey3039/invoicesheet-lite")
+          full_description = full_description.replace(
+              "utm_source=ghcr&utm_campaign=docker_invoice",
+              "utm_source=dockerhub&utm_campaign=dockerhub_invoice")
+          short_description = ("Convert invoice PDFs to Excel locally - free lite "
+                               "edition up to 10 PDFs per run, no uploads.")[:100]
+
+          def call(method, url, payload, headers=None):
+              req = urllib.request.Request(
+                  url, data=json.dumps(payload).encode(), method=method,
+                  headers={"Content-Type": "application/json", **(headers or {})})
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      return resp.status, resp.read().decode()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()
+
+          status, body = call("POST", "https://hub.docker.com/v2/users/login/",
+                              {"username": "bailey3039", "password": token_secret})
+          print("login status:", status)
+          if status != 200:
+              print(body[:500]); raise SystemExit(1)
+          jwt = json.loads(body)["token"]
+          status, body = call(
+              "PATCH", "https://hub.docker.com/v2/repositories/bailey3039/invoicesheet-lite/",
+              {"description": short_description, "full_description": full_description},
+              {"Authorization": "JWT " + jwt})
+          print("patch status:", status)
+          print(body[:1000])
+          if status not in (200, 201):
+              raise SystemExit(1)
+          print("overview synced")
+          PY
