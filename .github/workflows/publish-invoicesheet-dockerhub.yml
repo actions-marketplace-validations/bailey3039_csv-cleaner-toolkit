@@ -26,7 +26,7 @@ jobs:
       - name: Build image
         run: |
           docker build -t bailey3039/invoicesheet-lite:latest \
-                       -t bailey3039/invoicesheet-lite:0.1.0 invoicesheet-src
+                       -t bailey3039/invoicesheet-lite:0.1.1 invoicesheet-src
       - name: Smoke test (12 PDFs in, free limit 10 processed)
         run: |
           python3 invoicesheet-src/docker/smoke_test.py gen /tmp/invoices
@@ -41,7 +41,7 @@ jobs:
       - name: Push image
         run: |
           docker push bailey3039/invoicesheet-lite:latest
-          docker push bailey3039/invoicesheet-lite:0.1.0
+          docker push bailey3039/invoicesheet-lite:0.1.1
           docker inspect --format='{{index .RepoDigests 0}}' bailey3039/invoicesheet-lite:latest
       - name: Sync Docker Hub overview from invoicesheet DOCKER.md
         env:
