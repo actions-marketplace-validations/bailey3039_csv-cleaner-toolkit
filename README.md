@@ -123,6 +123,7 @@ deno add jsr:@bailey3039/csv-cleaner-lite
 - Scoop bucket: https://github.com/bailey3039/scoop-bucket?utm_source=github&utm_medium=readme&utm_campaign=readme_install
 - JSR (Deno): https://jsr.io/@bailey3039/csv-cleaner-lite
 - Open VSX (VS Code extension, free up to 50 rows): https://open-vsx.org/extension/bailey3039/csv-cleaner-lite?utm_source=github&utm_medium=readme&utm_campaign=readme_install
+- VS Code Marketplace (VS Code extension, free up to 50 rows): https://marketplace.visualstudio.com/items?itemName=bailey3039.csv-cleaner-lite&utm_source=github&utm_medium=readme&utm_campaign=readme_vscode
 - LibHunt project page: https://www.libhunt.com/r/csv-cleaner-toolkit?utm_source=github&utm_medium=readme&utm_campaign=readme_libhunt
 
 Need unlimited rows, batch cleaning and validation reports? The full toolkit is $19 one-time: https://payhip.com/b/QKy7D?utm_source=github&utm_medium=readme&utm_campaign=readme_install
